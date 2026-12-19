@@ -1,0 +1,266 @@
+{
+  "name": "road-deaths-great-britain",
+  "title": "Road deaths in Great Britain since 1926",
+  "description": "People killed and injured on Britain's roads every year since 1926, by road user, with collisions, traffic and population. 1,538 died in 2025, a fifth of the post-war peak of 7,985 in 1966, though traffic has tripled.",
+  "keywords": [
+    "road deaths great britain",
+    "road casualties uk",
+    "road safety statistics",
+    "traffic fatalities",
+    "pedestrian deaths",
+    "stats19"
+  ],
+  "licenses": [
+    {
+      "name": "OGL-UK-3.0",
+      "title": "Open Government Licence v3.0. Contains public sector information from the Department for Transport.",
+      "path": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Department for Transport, RAS0101: reported road collisions, casualties and vehicles involved, Great Britain, from 1926",
+      "path": "https://www.gov.uk/government/statistical-data-sets/road-safety-statistics-data-tables"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "annual",
+    "workflow": ".github/workflows/update.yml",
+    "maxLagDays": 430,
+    "gate": {
+      "resources": {
+        "casualties": {
+          "minRows": 99,
+          "key": "year"
+        },
+        "vehicles": {
+          "minRows": 46,
+          "key": "year"
+        }
+      }
+    }
+  },
+  "status": "monitored",
+  "resources": [
+    {
+      "path": "data/road-casualties-great-britain.csv",
+      "name": "casualties",
+      "title": "Road deaths, casualties and collisions in Great Britain by year since 1926",
+      "mediatype": "text/csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "year"
+        ],
+        "fields": [
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Year."
+          },
+          {
+            "name": "killed",
+            "type": "integer",
+            "description": "People killed in reported road collisions (died within 30 days)."
+          },
+          {
+            "name": "pedestrians_killed",
+            "type": "integer",
+            "description": "Pedestrians killed (from 1927)."
+          },
+          {
+            "name": "cyclists_killed",
+            "type": "integer",
+            "description": "Pedal cyclists killed (from 1927)."
+          },
+          {
+            "name": "motorcyclists_killed",
+            "type": "integer",
+            "description": "Motorcyclists killed (from 1927)."
+          },
+          {
+            "name": "car_occupants_killed",
+            "type": "integer",
+            "description": "Car occupants killed (from 1979; earlier included in other)."
+          },
+          {
+            "name": "other_killed",
+            "type": "integer",
+            "description": "Other road users killed, including unreported road user type (and car occupants before 1979)."
+          },
+          {
+            "name": "casualties",
+            "type": "integer",
+            "description": "All reported casualties, all severities."
+          },
+          {
+            "name": "fatal_collisions",
+            "type": "integer",
+            "description": "Collisions in which someone was killed (from 1979)."
+          },
+          {
+            "name": "fatal_or_serious_collisions",
+            "type": "integer",
+            "description": "Fatal or serious collisions, as reported by police (from 1979)."
+          },
+          {
+            "name": "fatal_or_serious_collisions_adjusted",
+            "type": "number",
+            "description": "Fatal or serious collisions adjusted for the change in police severity reporting since 2016 (DfT estimate, from 2004)."
+          },
+          {
+            "name": "collisions",
+            "type": "integer",
+            "description": "All reported injury collisions."
+          },
+          {
+            "name": "population_millions",
+            "type": "number",
+            "description": "Population of Great Britain, millions.",
+            "unit": "million"
+          },
+          {
+            "name": "licensed_vehicles_millions",
+            "type": "number",
+            "description": "Motor vehicles currently licensed, millions.",
+            "unit": "million"
+          },
+          {
+            "name": "traffic_billion_vehicle_miles",
+            "type": "number",
+            "description": "Road traffic, billion vehicle miles (from 1950; includes pedal cycles; series break in 1993).",
+            "unit": "billion vehicle miles"
+          },
+          {
+            "name": "casualties_per_billion_vehicle_miles",
+            "type": "number",
+            "description": "Casualties (all severities) per billion vehicle miles (from 1950)."
+          }
+        ]
+      }
+    },
+    {
+      "path": "data/vehicles-in-collisions-great-britain.csv",
+      "name": "vehicles",
+      "title": "Vehicles involved in reported injury collisions in Great Britain by type since 1979",
+      "mediatype": "text/csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "year"
+        ],
+        "fields": [
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Year."
+          },
+          {
+            "name": "pedal_cycles",
+            "type": "integer",
+            "description": "Pedal cycles involved in reported injury collisions."
+          },
+          {
+            "name": "motorcycles",
+            "type": "integer",
+            "description": "Motorcycles."
+          },
+          {
+            "name": "cars",
+            "type": "integer",
+            "description": "Cars."
+          },
+          {
+            "name": "buses_or_coaches",
+            "type": "integer",
+            "description": "Buses or coaches."
+          },
+          {
+            "name": "light_goods_vehicles",
+            "type": "integer",
+            "description": "Light goods vehicles."
+          },
+          {
+            "name": "heavy_goods_vehicles",
+            "type": "integer",
+            "description": "Heavy goods vehicles."
+          },
+          {
+            "name": "other_vehicles",
+            "type": "integer",
+            "description": "Other vehicles."
+          },
+          {
+            "name": "unknown_vehicles",
+            "type": "integer",
+            "description": "Vehicles of unreported type."
+          },
+          {
+            "name": "all_vehicles",
+            "type": "integer",
+            "description": "All vehicles involved."
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "deaths",
+      "title": "1,538 people died on Britain's roads in 2025, a fifth of the 1966 post-war peak",
+      "description": "People killed in reported road collisions in Great Britain each year, 1926-2025 (Department for Transport). The record was 9,169 in 1941, during the wartime blackout; the post-war peak 7,985 in 1966.",
+      "resources": [
+        "casualties"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 320,
+        "transform": [
+          {
+            "calculate": "toNumber(datum.year)",
+            "as": "yr"
+          },
+          {
+            "calculate": "toNumber(datum.killed)",
+            "as": "k"
+          }
+        ],
+        "mark": {
+          "type": "bar",
+          "color": "#111827"
+        },
+        "encoding": {
+          "x": {
+            "field": "yr",
+            "type": "ordinal",
+            "title": null,
+            "axis": {
+              "labelAngle": 0,
+              "labelExpr": "datum.label % 10 === 0 ? datum.label : ''"
+            }
+          },
+          "y": {
+            "field": "k",
+            "type": "quantitative",
+            "title": "People killed on the roads"
+          },
+          "tooltip": [
+            {
+              "field": "yr",
+              "title": "Year"
+            },
+            {
+              "field": "k",
+              "title": "Killed",
+              "format": ","
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
