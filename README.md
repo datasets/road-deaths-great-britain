@@ -1,4 +1,4 @@
-People killed and injured on Britain's roads every year since 1926, by road user, with collisions, traffic and population. 1,538 died in 2025, a fifth of the post-war peak of 7,985 in 1966, though traffic has tripled. From the Department for Transport, updated each year.
+1,538 people died on Britain's roads in 2025, a fifth of the post-war peak of 7,985 in 1966, though traffic has tripled since. People killed and injured on Britain's roads every year since 1926, by road user, with collisions, traffic and population. From the Department for Transport, updated each year.
 
 ## What stands out
 
